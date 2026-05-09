@@ -1,16 +1,30 @@
-const api = require('../config/axiosConfig')
+const api = require('../config/axiosConfig');
+const Log = require('../../../logging_middleware/log');
 
 const getDepots = async () => {
+
     try {
+        Log("backend", "info", "service", "Fetching depots from external API");
+
         const res = await api.get('/depots');
-        console.log(res.data)
+
+        Log("backend", "info", "service", `Depots fetched successfully (${res.data.depots.length})`);
+
         return res.data.depots;
+
     } catch (error) {
-        console.error("API ERROR:", error.response?.data || error.message);
+
+        Log(
+            "backend",
+            "error",
+            "service",
+            `Failed to fetch depots: ${error.response?.data?.message || error.message}`
+        );
+
         throw error;
     }
 };
 
 module.exports = {
     getDepots
-}
+};
